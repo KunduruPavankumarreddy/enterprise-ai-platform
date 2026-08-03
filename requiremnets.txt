@@ -1,5 +1,0 @@
-openai
-pydantic
-pydantic-settings
-langgraph
-python-dotenv
