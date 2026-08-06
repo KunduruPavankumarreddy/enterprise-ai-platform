@@ -1,3 +1,4 @@
+from app.memory.memory_service import MemoryService
 from app.services.llm import LLMService
 from app.tools.registry import ToolRegistry
 
@@ -5,8 +6,6 @@ from app.tools.registry import ToolRegistry
 class Container:
     """
     Central dependency container.
-
-    Creates shared application services.
     """
 
     def __init__(self):
@@ -14,6 +13,8 @@ class Container:
         self.llm = LLMService()
 
         self.tool_registry = ToolRegistry()
+
+        self.memory = MemoryService()
 
 
 container = Container()

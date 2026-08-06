@@ -9,7 +9,9 @@ class BaseAgent:
         self.llm = container.llm
 
         self.registry = container.tool_registry
-
+      
+        self.memory = container.memory
+        
 class BaseAgent:
     """
     Base class for all AI agents.

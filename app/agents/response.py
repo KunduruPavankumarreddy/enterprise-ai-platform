@@ -5,7 +5,7 @@ from app.prompts.response import RESPONSE_PROMPT
 
 class ResponseAgent(BaseAgent):
     """
-    Generates the final user-facing response.
+    Generates the final response for the user.
     """
 
     def __init__(self):
@@ -21,7 +21,14 @@ Information from previous agents:
 {content}
 """
 
-        return self.llm.generate_structured(
+        response = self.llm.generate_structured(
             prompt=prompt,
             response_model=ResponseOutput,
         )
+
+        # Store the assistant's final response in memory
+        self.memory.add_assistant_message(
+            response.answer
+        )
+
+        return response
