@@ -1,5 +1,14 @@
 from app.services.llm import LLMService
+from app.core.container import container
 
+
+class BaseAgent:
+
+    def __init__(self):
+
+        self.llm = container.llm
+
+        self.registry = container.tool_registry
 
 class BaseAgent:
     """

@@ -7,93 +7,68 @@ from app.agents.research import ResearchAgent
 from app.agents.response import ResponseAgent
 from app.agents.reviewer import ReviewerAgent
 from app.graph.router import get_next_agent
+from app.models import response
 from app.state.agent_state import AgentState
 from app.graph.router import route_next
-
-planner = PlannerAgent()
-research = ResearchAgent()
-database = DatabaseAgent()
-code = CodeAgent()
-reviewer = ReviewerAgent()
-response = ResponseAgent()
+from app.core.agents import agents
 
 
-def planner_node(state: AgentState) -> AgentState:
-    """
-    Planner Node
-    """
+def planner_node(state: AgentState):
 
-    plan = planner.run(state["query"])
-
-    state["plan"] = plan
+    state["plan"] = agents.planner.run(
+        state["query"]
+    )
 
     return state
 
 
-def research_node(state: AgentState) -> AgentState:
-    """
-    Research Node
-    """
+def research_node(state: AgentState):
 
-    result = research.run(state["query"])
-
-    state["research_result"] = result
+    state["research_result"] = agents.research.run(
+        state["query"]
+    )
 
     return state
 
 
-def database_node(state: AgentState) -> AgentState:
-    """
-    Database Node
-    """
+def database_node(state: AgentState):
 
-    sql_query = "SELECT * FROM customers;"
+    sql = "SELECT * FROM customers"
 
-    result = database.run(sql_query)
+    state["sql_query"] = sql
 
-    state["sql_query"] = sql_query
-    state["sql_result"] = result
+    state["sql_result"] = agents.database.run(sql)
 
     return state
 
 
-def code_node(state: AgentState) -> AgentState:
-    """
-    Code Node
-    """
+def code_node(state: AgentState):
 
-    generated_code = """
-print("Generating visualization...")
+    code = """
+print("Generating chart")
 """
 
-    result = code.run(generated_code)
+    state["generated_code"] = code
 
-    state["generated_code"] = generated_code
-    state["code_result"] = result
-
-    return state
-
-
-def reviewer_node(state: AgentState) -> AgentState:
-    """
-    Reviewer Node
-    """
-
-    review = reviewer.run(str(state))
-
-    state["review"] = review
+    state["code_result"] = agents.code.run(code)
 
     return state
 
 
-def response_node(state: AgentState) -> AgentState:
-    """
-    Response Node
-    """
+def reviewer_node(state: AgentState):
 
-    final_response = response.run(str(state))
+    state["review"] = agents.reviewer.run(
+        str(state)
+    )
 
-    state["response"] = final_response
+    return state
+
+
+def response_node(state: AgentState):
+
+    state["response"] = agents.response.run(
+        str(state)
+    )
 
     return state
 

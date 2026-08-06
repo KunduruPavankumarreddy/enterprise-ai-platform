@@ -9,7 +9,6 @@ class DatabaseAgent(BaseAgent):
 
     def __init__(self):
         super().__init__()
-        self.registry = ToolRegistry()
 
     def run(self, sql_query: str):
         """
