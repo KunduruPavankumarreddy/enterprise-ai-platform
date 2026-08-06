@@ -7,28 +7,43 @@ def main():
 
     query = input("Enter your query: ")
 
-    state = {
+    initial_state = {
         "query": query,
+
         "plan": None,
+
         "research_result": None,
+
         "sql_query": None,
         "sql_result": None,
+
         "generated_code": None,
-        "execution_result": None,
-        "chart_path": None,
+        "code_result": None,
+
         "review": None,
-        "confidence_score": None,
-        "validation_score": None,
-        "requires_human": False,
-        "final_response": None,
+
+        "response": None,
+
+        "current_step": 0,
+
+        "completed_agents": [],
+
         "messages": [],
+
+        "errors": [],
     }
 
-    result = app.invoke(state)
+    result = app.invoke(initial_state)
 
-    print("\n========== PLAN ==========\n")
+    print("\n========== Workflow Finished ==========\n")
 
-    print(result["plan"].model_dump_json(indent=4))
+    print("Completed Agents:")
+
+    print(result["completed_agents"])
+
+    print("\nFinal State:\n")
+
+    print(result)
 
 
 if __name__ == "__main__":

@@ -6,8 +6,9 @@ from app.agents.planner import PlannerAgent
 from app.agents.research import ResearchAgent
 from app.agents.response import ResponseAgent
 from app.agents.reviewer import ReviewerAgent
+from app.graph.router import get_next_agent
 from app.state.agent_state import AgentState
-
+from app.graph.router import route_next
 
 planner = PlannerAgent()
 research = ResearchAgent()
@@ -114,11 +115,31 @@ def build_workflow():
 
     # Flow
     workflow.add_edge(START, "planner")
-    workflow.add_edge("planner", "research")
-    workflow.add_edge("research", "database")
-    workflow.add_edge("database", "code")
-    workflow.add_edge("code", "reviewer")
-    workflow.add_edge("reviewer", "response")
-    workflow.add_edge("response", END)
+    workflow.add_conditional_edges("planner",route_next,)
+
+    workflow.add_conditional_edges(
+    "research",
+    route_next,
+    )
+
+    workflow.add_conditional_edges(
+    "database",
+    route_next,
+   )
+
+    workflow.add_conditional_edges(
+    "code",
+    route_next, 
+    )
+
+    workflow.add_conditional_edges(
+    "reviewer",
+    route_next,
+    )
+
+    workflow.add_conditional_edges(
+    "response",
+    route_next,
+    )
 
     return workflow.compile()

@@ -35,5 +35,9 @@ class AgentState(TypedDict):
 
     # Metadata
     messages: List[str]
+    
+    current_step: int
+    
+    completed_agents: List[str]
 
     errors: List[str]
