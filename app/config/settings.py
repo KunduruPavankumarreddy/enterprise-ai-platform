@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     # LLM Configuration
     LLM_PROVIDER: str = "ollama"
     OLLAMA_BASE_URL: str = "http://localhost:11434"
-    MODEL_NAME: str = "qwen3"
+    LLM_MODEL: str = "qwen3"
 
     # Generation Settings
     TEMPERATURE: float = 0.0
