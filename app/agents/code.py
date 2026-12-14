@@ -1,21 +1,31 @@
+
 from app.agents.base import BaseAgent
-from app.tools.registry import ToolRegistry
+from app.models.code import CodeOutput
+from app.prompts.code import CODE_GENERATION_PROMPT
 
 
 class CodeAgent(BaseAgent):
     """
-    Agent responsible for executing Python code
-    using the Python Tool.
+    Agent responsible for generating and executing Python code.
     """
 
-    def __init__(self):
-        super().__init__()
-        self.registry = ToolRegistry()
+    def run(self, query: str, context: str = ""):
+        prompt = CODE_GENERATION_PROMPT.format(
+            query=query,
+            context=context or "No additional context available."
+        )
 
-    def run(self, code: str):
+        generated = self.llm.generate_structured(
+            prompt=prompt,
+            response_model=CodeOutput,
+        )
 
-        python_tool = self.registry.get("python")
+        result = self.registry.get("python").execute(
+            generated.code
+        )
 
-        result = python_tool.execute(code)
-
-        return result
+        return {
+            "code": generated.code,
+            "explanation": generated.explanation,
+            "execution": result,
+        }

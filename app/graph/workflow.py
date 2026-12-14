@@ -47,18 +47,27 @@ def database_node(state: AgentState):
     return state
 
 
-def code_node(state: AgentState):
-    code = """
-print("Generating chart")
-"""
 
-    state["generated_code"] = code
-    state["code_result"] = agents.code.run(code)
+def code_node(state: AgentState):
+    context = {
+        "research_result": state.get("research_result"),
+        "sql_query": state.get("sql_query"),
+        "sql_result": state.get("sql_result"),
+    }
+
+    result = agents.code.run(
+        query=state["query"],
+        context=str(context),
+    )
+
+    state["generated_code"] = result["code"]
+    state["code_result"] = result["execution"]
 
     state["completed_agents"].append("code")
     state["current_step"] += 1
 
     return state
+
 
 
 def reviewer_node(state: AgentState):
