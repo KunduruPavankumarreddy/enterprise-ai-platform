@@ -5,20 +5,12 @@ from pydantic import BaseModel, Field
 
 
 class Tool(str, Enum):
-    """
-    Supported tools that agents can use.
-    """
-
     SQL = "sql"
     WEB_SEARCH = "web_search"
     PYTHON = "python"
 
 
 class AgentName(str, Enum):
-    """
-    Supported agents in the workflow.
-    """
-
     PLANNER = "planner"
     RESEARCH = "research"
     DATABASE = "database"
@@ -28,20 +20,10 @@ class AgentName(str, Enum):
 
 
 class PlannerOutput(BaseModel):
-    """
-    Structured output produced by the Planner Agent.
-    This model tells the workflow:
-    - what the user's intent is
-    - what task needs to be completed
-    - which tools are required
-    - which agents should execute
-    - whether human intervention is needed
-    - how confident the planner is
-    """
 
     intent: str = Field(
         ...,
-        description="Detected user intent (e.g. analytics, coding, research, qa)."
+        description="Detected user intent."
     )
 
     task: str = Field(
@@ -51,7 +33,27 @@ class PlannerOutput(BaseModel):
 
     reasoning: str = Field(
         ...,
-        description="Reason for selecting the execution plan."
+        description="Reason for selecting the execsution plan."
     )
 
-    required_tools: List[Tool]
+    required_tools: List[Tool] = Field(
+        ...,
+        description="Tools required to complete the task."
+    )
+
+    execution_order: List[AgentName] = Field(
+        ...,
+        description="Agents that should execute, in order."
+    )
+
+    requires_human: bool = Field(
+        ...,
+        description="Whether human intervention is required."
+    )
+
+    confidence: float = Field(
+        ...,
+        ge=0.0,
+        le=1.0,
+        description="Planner confidence score."
+    )

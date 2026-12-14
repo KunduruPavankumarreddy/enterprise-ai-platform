@@ -14,4 +14,13 @@ dependencies = [
     "qdrant-client",
     "langgraph",
     "langchain",
+    "ollama>=0.6.5",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
